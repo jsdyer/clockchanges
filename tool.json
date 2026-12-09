@@ -1,16 +1,24 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "clockchanges",
+  "title": "Clock Changes",
+  "description": "Watch clocks jump, repeat an hour or skip a date. Compare local time in three places at the same instant.",
+  "category": "places",
+  "tags": [
+    "time zones",
+    "daylight saving time",
+    "Newfoundland",
+    "Yukon",
+    "UTC",
+    "date line",
+    "clocks"
+  ],
+  "icon": "history",
+  "url": "/clockchanges/",
+  "source": "https://github.com/jsdyer/clockchanges",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "reference",
+    "detail": "IANA time zone rules reconstruct clock changes. Earlier records can be incomplete and future rules can change."
   }
 }
