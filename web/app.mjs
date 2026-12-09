@@ -43,7 +43,10 @@ async function start() {
     event,
     timer;
   const clamp = (v) => Math.max(db.start, Math.min(db.end - 1, v));
-  const city = (z) => z === "America/St_Johns" ? "St. John’s" : z.split("/").at(-1).replaceAll("_", " ");
+  const city = (z) =>
+    z === "America/St_Johns"
+      ? "St. John’s"
+      : z.split("/").at(-1).replaceAll("_", " ");
   function select(s, n) {
     s.replaceChildren(
       ...names.map((z) => new Option(z.replaceAll("_", " "), z)),
@@ -150,6 +153,42 @@ async function start() {
         "stroke-width": 3,
       }),
     );
+    const available = [
+      "America/Vancouver",
+      "America/Whitehorse",
+      "America/Dawson_Creek",
+      "America/Edmonton",
+      "America/Regina",
+      "America/Winnipeg",
+      "America/Toronto",
+      "America/Halifax",
+      "America/St_Johns",
+      "America/Iqaluit",
+      "America/New_York",
+      "America/Phoenix",
+      "Pacific/Apia",
+      "Pacific/Kiritimati",
+      "Europe/London",
+      "Europe/Dublin",
+      "Europe/Paris",
+      "Asia/Kathmandu",
+      "Asia/Kolkata",
+      "Australia/Lord_Howe",
+      "Africa/Casablanca",
+    ].includes(zones[0]);
+    const history = $("historyChart");
+    history.textContent = available
+      ? "See this zone across the years"
+      : "Browse time zone charts";
+    history.href = available
+      ? "/datadrawer/?" +
+        new URLSearchParams({
+          drawer: "clocks",
+          id: zones[0] + "|1",
+          compare: zones[0] + "|7",
+        }) +
+        "#explore"
+      : "/datadrawer/?group=clocks";
     share({ zone: zones[0], a: zones[1], b: zones[2], at, t });
   }
   function jumpTo(z, anchor, instant = anchor) {

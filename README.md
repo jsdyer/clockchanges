@@ -6,6 +6,8 @@ By Jeffrey Dyer. Replay a civil time change, compare three clocks and investigat
 Start in St. John’s on October 30, 1988. Press Replay jump and watch Sunday turn back into Saturday. Check the suggested local time to see both matching UTC instants. Try Samoa to find a missing Friday. Choose another zone and year to see every transition in that year.
 <!-- /coolcode:guide -->
 
+For zones included in the Data Drawer clocks collection, the history link compares January and July offsets. Keep the zone list in web/app.mjs aligned with that collection when expanding it.
+
 ## Evidence and privacy
 
 This is a fixed reconstruction from the public-domain [IANA tzdata 2026f](https://data.iana.org/time-zones/releases/tzdata2026f.tar.gz) release. Each row in web/zones.json gives an inclusive UTC start in POSIX seconds, the signed offset in seconds and the abbreviation. Equal tables share storage. Zone names remain independently selectable. The conversion tries each distinct offset and checks that the resulting instant maps back to the requested local time. The first row is a range boundary. Label changes with equal offsets are shown separately from jumps. No leap seconds. Pre-1970 records may be incomplete and historical local practice may differ within a modern zone. Future dates reflect published rules in this edition.

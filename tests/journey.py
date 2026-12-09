@@ -3,6 +3,7 @@ from playwright.sync_api import expect
 
 def check(p, out, w):
     expect(p.locator("#digits")).to_have_text("22:01:00")
+    assert "drawer=clocks" in p.locator("#historyChart").get_attribute("href")
     p.screenshot(path=out / f"{w}.png")
     p.click("#before")
     assert "00:00:59" in p.inner_text("#digits")
